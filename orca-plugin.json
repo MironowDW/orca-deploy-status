@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "deploy-status",
   "name": "Deploy Status",
-  "version": "0.1.0",
-  "description": "Your Vercel deployments in the sidebar and their build state in the status bar. Read-only: it only sends GET requests to api.vercel.com. Not affiliated with Vercel.",
+  "version": "0.1.1",
+  "description": "Push, then watch your Vercel deploy in Orca: the latest deployments in the sidebar and their build state in the status bar. Read-only: it only sends GET requests to api.vercel.com. Not affiliated with Vercel.",
   "author": {
     "name": "MironowDW",
     "url": "https://github.com/MironowDW"
@@ -13,7 +13,7 @@
   "icon": "assets/icon.png",
   "cover": {
     "path": "assets/cover.png",
-    "alt": "A sidebar panel listing deployments of web and api, and an amber triangle in Orca's status bar with the tooltip “web building, api failed”."
+    "alt": "The headline “Push, then watch your Vercel deploy in Orca.” beside a sidebar panel of deployments, and an amber triangle in Orca's status bar."
   },
   "screenshots": [
     {

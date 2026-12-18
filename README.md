@@ -1,8 +1,10 @@
 # Deploy Status
 
-![Deploy Status: a sidebar panel listing deployments of two projects, and an amber triangle in Orca's status bar with the tooltip “web building, api failed”](assets/cover.png)
+![The headline “Push, then watch your Vercel deploy in Orca.” beside a sidebar panel of deployments, and an amber triangle in Orca's status bar](assets/cover.png)
 
-Your Vercel deployments in Orca: a sidebar panel with the latest deployments, and one `▲` in the
+Push, then watch your Vercel deploy in Orca, without opening Vercel.
+
+A sidebar panel with the latest deployments, and one `▲` in the
 status bar coloured by the newest deployment of each project: amber while building, red when
 one failed, green when all are ready. A build that started and finished between two checks
 shows amber for 10 seconds, so you still see that it ran. A deployment that fails while you

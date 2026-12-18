@@ -1,0 +1,93 @@
+{
+  "manifestVersion": 2,
+  "id": "deploy-status",
+  "name": "Deploy Status",
+  "version": "0.1.0",
+  "description": "Your Vercel deployments in the sidebar and their build state in the status bar. Read-only: it only sends GET requests to api.vercel.com. Not affiliated with Vercel.",
+  "author": {
+    "name": "MironowDW",
+    "url": "https://github.com/MironowDW"
+  },
+  "repository": "https://github.com/MironowDW/orca-deploy-status",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "A sidebar panel listing deployments of web and api, and an amber triangle in Orca's status bar with the tooltip “web building, api failed”."
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshots/deployments-dark.png",
+      "alt": "The Deployments panel listing four builds of web and api, and an amber triangle in the status bar with the tooltip “web building, api failed”.",
+      "caption": "Latest deployments in the sidebar, build state in the status bar",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/screenshots/deployments-light.png",
+      "alt": "The Deployments panel listing four builds of web and api, and an amber triangle in the status bar with the tooltip “web building, api failed”.",
+      "caption": "Latest deployments in the sidebar, build state in the status bar",
+      "theme": "light"
+    },
+    {
+      "path": "assets/screenshots/connect-dark.png",
+      "alt": "The panel before connecting: a Create a token button, an access token field and a Connect button.",
+      "caption": "Connect with a token scoped to one team or project",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/screenshots/connect-light.png",
+      "alt": "The panel before connecting: a Create a token button, an access token field and a Connect button.",
+      "caption": "Connect with a token scoped to one team or project",
+      "theme": "light"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "deployments",
+        "title": "Deployments",
+        "icon": {
+          "path": "M12 3 L22 20 L2 20 Z",
+          "mode": "fill"
+        },
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "toggle-sidebar",
+        "title": "Deploy Status: Show or hide the right sidebar",
+        "action": "sidebar.right.toggle"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "deployments",
+        "text": "▲",
+        "tooltip": "Vercel deployments",
+        "command": "toggle-sidebar"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "workspace:read"
+    }
+  ]
+}
